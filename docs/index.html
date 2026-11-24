@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAUT decision model · Hossein Basereh</title>
+<meta name="description" content="An interactive multi-attribute utility model: edit the options, criteria, utility functions and swing weights, and see the Monte Carlo ranking and the sensitivity analysis update.">
+<meta name="author" content="Hossein Basereh">
+<meta name="theme-color" content="#07122a">
+<meta property="og:title" content="MAUT decision model · Hossein Basereh">
+<meta property="og:description" content="An interactive multi-attribute utility model: edit the options, criteria, utility functions and swing weights, and see the Monte Carlo ranking and the sensitivity analysis update.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('hb-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-accent="violet">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-maut" viewBox="0 0 24 24"><path d="M12 3.5v16.5M7.5 20h9M4.5 7h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.5 7l-2.6 6.2h5.2zM19.5 7l-2.6 6.2h5.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M3 19.5h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.5 18.5c3.4 0 4.6-12 8.5-12s5.1 12 8.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M3 20h18M6 20v-8M11 20V5M16 20v-6M20 20V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ml" viewBox="0 0 24 24"><path d="M6 6l6 6M6 18l6-6M12 12l6-6M12 12l6 6" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="6" r="2.4" fill="currentColor"/><circle cx="5" cy="18" r="2.4" fill="currentColor"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="6" r="2.4" fill="currentColor"/><circle cx="19" cy="18" r="2.4" fill="currentColor"/></symbol>
+  <symbol id="i-beam" viewBox="0 0 24 24"><path d="M5 5h14M5 19h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/><circle cx="15" cy="15" r="1.5" fill="currentColor"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/><circle cx="9" cy="15" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav ink">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/hossbh" aria-label="Hossein Basereh on GitHub">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="#0e2a5c" stroke="#2a4576"/><path d="M7.5 7v13M7.5 13.5H13M13 7v13M17 7h3.8a3.1 3.1 0 0 1 0 6.2H17M17 13.2h4.3a3.4 3.4 0 0 1 0 6.8H17V7" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M7 25.5h5.5" stroke="#3fcff0" stroke-width="2.4"/><path d="M13.25 25.5h5.5" stroke="#f5bb46" stroke-width="2.4"/><path d="M19.5 25.5H25" stroke="#ff7f5e" stroke-width="2.4"/></svg>
+      <span class="brand-name"><b>Hossein Basereh</b><small>Projects</small></span>
+    </a>
+    <nav class="links" id="siteLinks" aria-label="On this page">
+      <a href="#model">Model</a>
+      <a href="#results">Results</a>
+      <a href="#sensitivity">Sensitivity</a>
+      <a href="#method">Method</a>
+      <a href="#notebook">Notebook</a>
+      <div class="m-only">
+        <a href="https://hossbh.github.io/Probability-and-Statistics_SYS-501/">Probability & statistics</a>
+        <a href="https://hossbh.github.io/Data-Analysis_SYS-930/">Data analysis</a>
+        <a href="https://hossbh.github.io/Applied-Machine-Learning_AAI-695/">Applied machine learning</a>
+        <a href="https://beamworkbench.com">Engineering workbenches</a>
+        <a href="https://github.com/hossbh/MAUT">Source on GitHub</a>
+      </div>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" data-mode="auto" aria-label="Theme: follow system. Click to change." title="Theme: follow system">
+        <svg class="t-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="t-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="t-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/hossbh/MAUT" title="Source on GitHub" aria-label="Source on GitHub"><svg class="" aria-hidden="true"><use href="#i-code"/></svg></a>
+      <details class="launch">
+        <summary class="btn sm">Projects <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="menu">
+          <div class="grp">Projects</div>
+          <a href="https://hossbh.github.io/MAUT/" style="--c:var(--violet)" aria-current="page"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-maut"/></svg></span><b>MAUT decision model</b><span class="sub">Criteria, weights and Monte Carlo ranking</span></a>
+          <a href="https://hossbh.github.io/Probability-and-Statistics_SYS-501/" style="--c:var(--cyan)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-stats"/></svg></span><b>Probability & statistics</b><span class="sub">Distributions, simulation and tests</span></a>
+          <a href="https://hossbh.github.io/Data-Analysis_SYS-930/" style="--c:var(--green)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-data"/></svg></span><b>Data analysis</b><span class="sub">Exploratory analysis in the browser</span></a>
+          <a href="https://hossbh.github.io/Applied-Machine-Learning_AAI-695/" style="--c:var(--ember)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-ml"/></svg></span><b>Applied machine learning</b><span class="sub">Regression, gradient descent, K-means</span></a>
+          <div class="grp">Engineering</div>
+          <a href="https://beamworkbench.com" style="--c:var(--cyan)"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-beam"/></svg></span><b>Beam · Bolt · Weld workbenches</b><span class="sub">beamworkbench.com</span></a>
+        </div>
+      </details>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="siteLinks">
+        <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<style>
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+  .toolbar .status { margin-left: 6px; font-size: 13px; color: var(--ink-3); }
+  .model-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+  .cons th, .cons td { padding: 8px; }
+  .side { position: sticky; top: calc(var(--nav-h) + 16px); }
+  .lab > .tabs { margin-bottom: 2px; }
+  .optlist { display: grid; gap: 8px; margin-bottom: 18px; }
+  .optrow { display: grid; grid-template-columns: 14px minmax(110px, .7fr) minmax(0, 2fr) 30px; gap: 8px; align-items: center; }
+  .optrow .sw { margin: 0; }
+  .icon-btn.xs { width: 30px; height: 30px; border-radius: 7px; }
+  .icon-btn.xs svg { width: 14px; height: 14px; }
+  .cons th[scope="row"] { min-width: 190px; }
+  .cons td { min-width: 100px; }
+  .cons thead th { text-transform: none; letter-spacing: 0; font: 600 13px var(--f-ui); color: var(--ink); }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(48px, 1fr)); gap: 4px; }
+  .trio .in { min-width: 0; padding: 0 6px; }
+  .crow2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; }
+  .crow2 .in { width: 130px; height: 30px; font-size: 12.5px; }
+  .crow1 { display: flex; gap: 6px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .pills button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); font: 600 13px var(--f-ui); cursor: pointer; }
+  .pills button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  .util-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; }
+  .eq { margin: 14px 0 0; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); font: 500 13px/1.5 var(--f-mono); color: var(--ink); overflow-wrap: anywhere; }
+  .eq small { display: block; color: var(--ink-3); }
+  .wt-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) 76px 58px; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .wt-row:last-child { border-bottom: 0; }
+  .wt-row .nm b { display: block; font-size: 14.5px; }
+  .wt-row .nm span { display: block; font-size: 12.5px; color: var(--ink-3); }
+  .wt-row output { font: 600 15px var(--f-head); text-align: right; }
+  .runbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 18px; }
+  .runbar .field { flex-direction: row; align-items: center; gap: 8px; }
+  .runbar .in { width: 110px; }
+  .res-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .dists { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px 22px; }
+  .mini h4 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 2px; font: 600 14px var(--f-ui); }
+  .mini h4 span { font: 500 12px var(--f-mono); color: var(--ink-3); }
+  .sens { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .say { margin: 14px 0 0; font-size: 14.5px; color: var(--ink); }
+  .say b { font-weight: 650; }
+  .ctb td { min-width: 70px; }
+  .ctb td:first-child { white-space: nowrap; }
+  .ctb thead th { text-transform: none; letter-spacing: 0; font: 600 12.5px/1.3 var(--f-ui); color: var(--ink-2); white-space: normal; vertical-align: bottom; }
+  .ctb thead th span { font: 500 11.5px var(--f-mono); color: var(--ink-3); }
+  .cbar { display: block; height: 5px; margin-top: 5px; border-radius: 3px; background: var(--acc); opacity: .85; }
+  .formula { margin: 12px 0 0; padding: 10px 12px; border-radius: 9px; background: var(--panel-2); border: 1px solid var(--line); font: 500 13px/1.6 var(--f-mono); color: var(--ink); overflow-x: auto; }
+  .errs:empty { display: none; }
+  .errs { display: grid; gap: 6px; margin-bottom: 14px; }
+  @media (max-width: 1000px) { .model-grid, .sens, .res-grid { grid-template-columns: minmax(0, 1fr); } .side { position: static; } .util-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .wt-row { grid-template-columns: minmax(0, 1fr) 70px 52px; } .wt-row input[type="range"] { grid-column: 1 / -1; grid-row: 2; } .optrow { grid-template-columns: 14px minmax(0, 1fr) 30px; } .optrow .desc { grid-column: 2 / -1; } }
+</style>
+
+<section class="hero ink">
+  <div class="wrap">
+    <div>
+      <p class="crumb"><b>MAUT</b> Decision and risk analysis</p>
+      <h1>Weigh the options.<br><span class="hl">See what wins, and why.</span></h1>
+      <p class="lede">An interactive version of my multi-attribute utility model. Four strategic options for a manufacturing company are judged on profit, CO₂ emissions reduction, board gender balance and brand image. Change the options, the criteria, the utility functions or the weights, and the Monte Carlo ranking updates as you type.</p>
+      <div class="cta"><a class="btn acc" href="#model">Open the model <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="https://github.com/hossbh/MAUT/blob/main/Decision%20and%20Risk%20Analysis.ipynb">Read the notebook</a></div>
+      <ul class="facts"><li>CE utility fitting</li><li>Swing weights</li><li>Triangular uncertainty</li><li>Monte Carlo</li><li>Sensitivity</li></ul>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><div><h3>Live ranking</h3><p>Expected total utility, with the 5th–95th percentile range</p></div></div>
+      <div class="panel-b"><div id="heroRank"></div></div>
+      <div class="panel-f" id="heroNote" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="model">
+  <div class="wrap">
+    <div class="rv"><p class="kicker">Build the decision</p><h2>Options, criteria and weights</h2><p class="sub">The three steps of the notebook, all editable. Rename the options, add a criterion, change a utility curve or a weight: the ranking beside the model follows every change. Start from the notebook's case, or clear it and model your own decision.</p></div>
+    <div class="toolbar">
+      <button class="btn ghost sm" type="button" id="bReset"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>Reset to the notebook</button>
+      <button class="btn ghost sm" type="button" id="bLink"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Copy a link to this model</button>
+      <button class="btn ghost sm" type="button" id="bExport"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Export</button>
+      <label class="btn ghost sm" for="fImport"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>Import</label>
+      <input type="file" id="fImport" accept=".json,application/json" hidden>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="model-grid">
+      <div class="lab">
+        <div class="tabs" role="tablist" aria-label="Model steps">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="t-cons" id="tb-cons">1 · Consequences</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="t-util" id="tb-util">2 · Utility functions</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="t-wts" id="tb-wts">3 · Weights</button>
+        </div>
+        <div class="errs" id="errs" aria-live="polite"></div>
+
+        <div class="tabpanel on" role="tabpanel" id="t-cons" aria-labelledby="tb-cons">
+          <div class="panel">
+            <div class="panel-h">
+              <div><h3><span class="step-n">1</span>Options and their consequences</h3><p>What each option would achieve on each criterion. Tick <i>uncertain</i> to give a range: minimum, most likely, maximum.</p></div>
+              <div class="crow1"><button class="btn ghost xs" type="button" id="bAddO"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Option</button><button class="btn ghost xs" type="button" id="bAddC"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Criterion</button></div>
+            </div>
+            <div class="panel-b">
+              <div class="optlist" id="optList"></div>
+              <div class="tbl-wrap"><table class="tbl cons" id="consTable"></table></div>
+            </div>
+            <div class="panel-f">Uncertain values are drawn from a triangular distribution (minimum · most likely · maximum) in every simulated future.</div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="t-util" aria-labelledby="tb-util">
+          <div class="panel">
+            <div class="panel-h"><div><h3><span class="step-n">2</span>Utility functions</h3><p>For each criterion, the value you would accept for certain at utility 0, 0.5, 0.75, 0.875 and 1 (the certainty-equivalent method). A curve is fitted through the five points.</p></div></div>
+            <div class="panel-b">
+              <div class="pills" id="utilPick" role="group" aria-label="Criterion"></div>
+              <div class="util-grid">
+                <div>
+                  <div class="field"><span class="lbl">Shape of the curve</span><div class="seg" id="fnSeg" role="group" aria-label="Shape of the curve"><button type="button" data-fn="log">Logarithmic</button><button type="button" data-fn="quad">Quadratic</button><button type="button" data-fn="lin">Linear</button></div></div>
+                  <div class="tbl-wrap" style="margin-top:14px"><table class="tbl ce" id="ceTable"></table></div>
+                  <div class="eq" id="eq"></div>
+                </div>
+                <div><div id="utilChart"></div><p class="chart-cap">The fitted curve, the five assessed points, and where each option's most likely value falls on it.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="t-wts" aria-labelledby="tb-wts">
+          <div class="panel">
+            <div class="panel-h"><div><h3><span class="step-n">3</span>Swing weights</h3><p>Picture every criterion at its worst level. Rate how much you would value swinging each one to its best, giving the most valuable swing 100. The weights are the rates divided by their total.</p></div></div>
+            <div class="panel-b"><div id="wtRows"></div></div>
+            <div class="panel-b" style="border-top:1px solid var(--line)"><div id="wtChart"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <div class="panel-h"><div><h3>Ranking</h3><p>Expected total utility · 5th–95th percentile</p></div></div>
+          <div class="panel-b"><div id="sideRank"></div></div>
+          <div class="panel-f"><a class="more" href="#results">Full results <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="results">
+  <div class="wrap">
+    <div class="rv"><p class="kicker">Monte Carlo</p><h2>How the options compare</h2><p class="sub">Each simulated future draws every uncertain consequence from its triangular range and scores each option. The ranking uses the average score; the spread shows how much the uncertainty matters.</p></div>
+    <div class="runbar">
+      <div class="field"><span class="lbl">Simulated futures</span><div class="seg" id="nSeg" role="group" aria-label="Number of simulated futures"><button type="button" data-n="1000">1,000</button><button type="button" data-n="10000">10,000</button><button type="button" data-n="50000">50,000</button></div></div>
+      <div class="field"><label for="seed">Seed</label><input class="in num" id="seed" type="number" min="1" step="1" value="42"></div>
+      <button class="btn ghost sm" type="button" id="bSeed"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg>New seed</button>
+    </div>
+    <div class="res-grid">
+      <div class="panel"><div class="panel-h"><div><h3>Ranking</h3><p>Sorted by expected total utility</p></div></div><div class="panel-b"><div class="tbl-wrap"><table class="tbl" id="rankTable"></table></div></div></div>
+      <div class="panel"><div class="panel-h"><div><h3>Where each score comes from</h3><p>Weight × expected utility, by criterion</p></div></div><div class="panel-b"><div class="tbl-wrap"><table class="tbl ctb" id="contribTable"></table></div></div></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-h"><div><h3>Distribution of total utility</h3><p>One panel per option, on the same scales. The line marks the average.</p></div></div>
+      <div class="panel-b"><div class="dists" id="dists"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sensitivity">
+  <div class="wrap">
+    <div class="rv"><p class="kicker">Sensitivity</p><h2>What would change the answer?</h2><p class="sub">The notebook asks how much more profit Option 4 needs to catch Option 1. Ask the same of any option and criterion, or see how far a weight can move before the best option changes.</p></div>
+    <div class="sens">
+      <div class="panel">
+        <div class="panel-h"><div><h3>If a consequence changes</h3><p>One option's score as one of its consequences varies</p></div></div>
+        <div class="panel-b">
+          <div class="fields"><div class="field"><label for="sOpt">Option</label><select class="in" id="sOpt"></select></div><div class="field"><label for="sCrit">Criterion</label><select class="in" id="sCrit"></select></div></div>
+          <div id="sensA" style="margin-top:16px"></div>
+          <p class="say" id="sayA"></p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><div><h3>If a weight changes</h3><p>Every option's score as one weight varies; the others keep their proportions</p></div></div>
+        <div class="panel-b">
+          <div class="fields"><div class="field"><label for="wCrit">Weight of</label><select class="in" id="wCrit"></select></div></div>
+          <div id="sensB" style="margin-top:16px"></div>
+          <p class="say" id="sayB"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <div class="wrap">
+    <div class="rv"><p class="kicker">Method</p><h2>How the model works</h2><p class="sub">The same steps as the notebook, run in your browser. With the notebook's inputs, the ranking matches it to within Monte Carlo noise: Option 1 ≈ 0.69, Option 2 ≈ 0.65, Option 4 ≈ 0.63, Option 3 ≈ 0.29.</p></div>
+    <div class="grid">
+      <div class="card rv"><span class="tag">Step 1</span><h3>Utility functions</h3><p>Five certainty-equivalent assessments per criterion are fitted by least squares with a logarithmic, quadratic or linear curve, as <code>curve_fit</code> does in the notebook.</p><div class="formula">u(x) = a ln x + b<br>u(x) = a x² + b x + c</div></div>
+      <div class="card rv"><span class="tag">Step 2</span><h3>Swing weights</h3><p>Each criterion's swing from worst to best is rated, with the most valuable at 100. The weights are the rates divided by their total, so they add up to 1.</p><div class="formula">w<sub>j</sub> = r<sub>j</sub> / Σ r</div></div>
+      <div class="card rv"><span class="tag">Step 3</span><h3>Monte Carlo</h3><p>Uncertain consequences are drawn from triangular distributions. Each future's score is the weighted sum of utilities; an option's rank comes from its average score.</p><div class="formula">U = Σ w<sub>j</sub> u<sub>j</sub>(x<sub>j</sub>)</div></div>
+      <div class="card rv"><span class="tag">Step 4</span><h3>Sensitivity</h3><p>One consequence or one weight is swept across its range while everything else stays at its expected value, to find where the best option changes.</p><div class="formula">w′<sub>k</sub> = w<sub>k</sub> (1 − v) / (1 − w<sub>j</sub>)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="notebook">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="kicker">The notebook</p>
+      <h2>Multi-attribute utility for decision and risk analysis</h2>
+      <p class="sub" style="margin-bottom:22px">Graduate coursework in decision and risk analysis. The notebook builds the consequence table, fits a utility function for each attribute, derives the weights with the swing method, propagates uncertainty with a 1,000-sample Monte Carlo simulation, and ends with a sensitivity analysis on profit.</p>
+      <ul class="chips"><li>Python 3</li><li>Jupyter</li><li>numpy</li><li>pandas</li><li>matplotlib</li><li>scipy</li></ul>
+      <p class="muted" style="font-size:14px;margin-top:22px">Shared as a portfolio of applied analysis. If you are taking a similar course, please follow your institution's academic-integrity policy.</p>
+    </div>
+    <div class="grid rv" style="grid-template-columns:minmax(0,1fr)">
+      <a class="card" href="https://github.com/hossbh/MAUT/blob/main/Decision%20and%20Risk%20Analysis.ipynb"><span class="tag">Notebook</span><h3>Multi-Attribute Utility Model</h3><p>Certainty-equivalent utility elicitation, curve fitting, swing weighting, Monte Carlo simulation and sensitivity analysis.</p><div class="res"><b>Key result:</b> emissions reduction carries the largest weight (0.41) and profit the smallest (0.08). Option 4 closes the gap to Option 1 if its profit rises to about $3 M.</div><span class="go">Open on GitHub →</span></a>
+      <a class="card" href="https://github.com/hossbh/MAUT"><span class="tag">Repository</span><h3>hossbh / MAUT</h3><p>The notebook, its requirements and the MIT licence.</p><span class="go">View the repository →</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site ink">
+  <div class="wrap f-top">
+    <div class="f-brand">
+      <a class="brand" href="https://github.com/hossbh"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="#0e2a5c" stroke="#2a4576"/><path d="M7.5 7v13M7.5 13.5H13M13 7v13M17 7h3.8a3.1 3.1 0 0 1 0 6.2H17M17 13.2h4.3a3.4 3.4 0 0 1 0 6.8H17V7" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M7 25.5h5.5" stroke="#3fcff0" stroke-width="2.4"/><path d="M13.25 25.5h5.5" stroke="#f5bb46" stroke-width="2.4"/><path d="M19.5 25.5H25" stroke="#ff7f5e" stroke-width="2.4"/></svg><span class="brand-name"><b>Hossein Basereh</b><small>Projects</small></span></a>
+      <p>Graduate coursework and engineering projects, shared as interactive pages. Each one is worked from first principles, with the notebooks on GitHub.</p>
+    </div>
+    <nav aria-label="Projects"><b>Projects</b><a href="https://hossbh.github.io/MAUT/">MAUT decision model</a><a href="https://hossbh.github.io/Probability-and-Statistics_SYS-501/">Probability & statistics</a><a href="https://hossbh.github.io/Data-Analysis_SYS-930/">Data analysis</a><a href="https://hossbh.github.io/Applied-Machine-Learning_AAI-695/">Applied machine learning</a></nav>
+    <nav aria-label="This project"><b>This project</b><a href="https://github.com/hossbh/MAUT">Source on GitHub</a><a href="https://github.com/hossbh/MAUT/blob/main/LICENSE">MIT License</a><a href="https://github.com/hossbh/MAUT#readme">README</a></nav>
+    <nav aria-label="Elsewhere"><b>Elsewhere</b><a href="https://github.com/hossbh">GitHub profile</a><a href="https://beamworkbench.com">Engineering workbenches</a></nav>
+  </div>
+  <div class="wrap f-base"><span>© 2024–2026 Hossein Basereh · Code under the MIT License</span><span class="mono">MAUT decision model</span></div>
+</footer>
+<script src="assets/kit.js"></script>
+<script src="assets/maut.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>
