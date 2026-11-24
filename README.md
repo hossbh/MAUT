@@ -1,5 +1,11 @@
 # Multi-Attribute Utility Theory (MAUT) for Decision and Risk Analysis
 
+<!-- live-page:start -->
+<p align="center"><a href="https://hossbh.github.io/MAUT/"><img src="docs/assets/readme-banner.svg" width="100%" alt="Open the MAUT decision model: https://hossbh.github.io/MAUT/"></a></p>
+
+<p align="center"><b>▶ Live interactive page: <a href="https://hossbh.github.io/MAUT/">hossbh.github.io/MAUT</a></b></p>
+<!-- live-page:end -->
+
 A complete multi-attribute utility model that compares four strategic options for a manufacturing company under uncertainty: sustainable product design, a gender-balanced board, a 50 % production increase and R&D investment. The options are judged on four competing objectives: profit, CO₂ emissions reduction, board gender balance and brand image.
 
 ## Notebooks
