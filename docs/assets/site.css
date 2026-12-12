@@ -23,11 +23,11 @@
 }
 /* dark: blueprint */
 :root[data-theme="dark"], .ink {
-  --bg: #07122a; --bg-2: #0a1833; --panel: #0d1d3c; --panel-2: #112447;
-  --line: #1b315d; --line-2: #2a4576; --grid: rgba(120, 160, 230, .06); --grid-2: rgba(120, 160, 230, .11);
-  --ink: #eef3fb; --ink-2: #b4c2db; --ink-3: #8293b3;
-  --brand: #ffffff; --brand-2: #dce6f6; --on-brand: #0b1b36;
-  --cyan: #3fcff0; --amber: #f5bb46; --ember: #ff7f5e; --violet: #a596fb; --green: #3ed59a; --on-acc: #061229;
+  --bg: #1d2430; --bg-2: #212935; --panel: #252d3a; --panel-2: #2b3442;
+  --line: #364152; --line-2: #4d5a6e; --grid: rgba(255, 255, 255, .05); --grid-2: rgba(255, 255, 255, .09);
+  --ink: #eef2f7; --ink-2: #c4ccd8; --ink-3: #9aa5b5;
+  --brand: #ffffff; --brand-2: #dce6f6; --on-brand: #1d2430;
+  --cyan: #3fcff0; --amber: #f5bb46; --ember: #ff7f5e; --violet: #a596fb; --green: #3ed59a; --on-acc: #1a212c;
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #9085e9;
   --good: #3ed59a; --bad: #ff8a7a;
   --focus: #7cc4ff;
@@ -36,11 +36,11 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #07122a; --bg-2: #0a1833; --panel: #0d1d3c; --panel-2: #112447;
-    --line: #1b315d; --line-2: #2a4576; --grid: rgba(120, 160, 230, .06); --grid-2: rgba(120, 160, 230, .11);
-    --ink: #eef3fb; --ink-2: #b4c2db; --ink-3: #8293b3;
-    --brand: #ffffff; --brand-2: #dce6f6; --on-brand: #0b1b36;
-    --cyan: #3fcff0; --amber: #f5bb46; --ember: #ff7f5e; --violet: #a596fb; --green: #3ed59a; --on-acc: #061229;
+    --bg: #1d2430; --bg-2: #212935; --panel: #252d3a; --panel-2: #2b3442;
+    --line: #364152; --line-2: #4d5a6e; --grid: rgba(255, 255, 255, .05); --grid-2: rgba(255, 255, 255, .09);
+    --ink: #eef2f7; --ink-2: #c4ccd8; --ink-3: #9aa5b5;
+    --brand: #ffffff; --brand-2: #dce6f6; --on-brand: #1d2430;
+    --cyan: #3fcff0; --amber: #f5bb46; --ember: #ff7f5e; --violet: #a596fb; --green: #3ed59a; --on-acc: #1a212c;
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #9085e9;
     --good: #3ed59a; --bad: #ff8a7a;
     --focus: #7cc4ff;
